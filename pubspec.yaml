@@ -1,0 +1,29 @@
+name: apex_blade_tft
+description: Apex Blade Superbike TFT - sensor-driven motorbike cockpit with live GPS map and bike maintenance dashboard.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  geolocator: ^14.2.0
+  sensors_plus: ^7.1.1
+  wakelock_plus: ^1.8.2
+  shared_preferences: ^2.5.6
+  flutter_blue_plus: ^2.3.17
+  permission_handler: ^13.1.1
+  share_plus: ^13.3.1
+  path_provider: ^2.1.7
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

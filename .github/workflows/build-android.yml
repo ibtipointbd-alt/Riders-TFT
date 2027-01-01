@@ -1,5 +1,5 @@
-name: Build Apex Blade Superbike TFT APK
-
+- name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos
 on:
   push:
     branches: [ main ]

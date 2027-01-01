@@ -199,7 +199,7 @@ class SensorService {
         : 'ACQUIRING FIX';
     _emit();
 
-    const AndroidSettings androidSettings = AndroidSettings(
+    final AndroidSettings androidSettings = AndroidSettings(
       accuracy: LocationAccuracy.bestForNavigation,
       distanceFilter: 0,
       intervalDuration: Duration(seconds: 1),

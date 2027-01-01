@@ -1,6 +1,6 @@
 import 'package:apex_blade_tft/models/app_settings.dart';
 import 'package:apex_blade_tft/models/maintenance_item.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MaintenanceScreen extends StatefulWidget {
   const MaintenanceScreen({

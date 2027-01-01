@@ -1,0 +1,52 @@
+name: Build Apex Blade Superbike TFT APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.4"
+          cache: true
+
+      - name: Generate Gradle wrapper binaries if missing
+        run: |
+          if [ ! -f android/gradlew ]; then
+            flutter create --platforms=android --org com.ibtipoint --project-name apex_blade_tft .
+          fi
+
+      - name: Fetch dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze
+
+      - name: Run unit & widget tests
+        run: flutter test
+
+      - name: Build Debug APK
+        run: flutter build apk --debug
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: apex-blade-tft-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk

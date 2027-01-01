@@ -6,7 +6,7 @@ import 'package:apex_blade_tft/screens/maintenance_screen.dart';
 import 'package:apex_blade_tft/screens/ride_map_screen.dart';
 import 'package:apex_blade_tft/services/maintenance_service.dart';
 import 'package:apex_blade_tft/services/sensor_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CockpitScreen extends StatefulWidget {
   const CockpitScreen({
@@ -719,7 +719,7 @@ class _CockpitScreenState extends State<CockpitScreen> {
                 ),
               ),
               subtitle: Text(
-                'ODO ${_odoKm.toStringAsFixed(0)} km · ${_dueAlertsCount} alerts',
+                'ODO ${_odoKm.toStringAsFixed(0)} km · $_dueAlertsCount alerts',
                 style: TextStyle(color: p.textSoft, fontSize: 11.0),
               ),
               onTap: () {
@@ -779,20 +779,26 @@ class _CockpitScreenState extends State<CockpitScreen> {
                 letterSpacing: 1.0,
               ),
             ),
-            ...CockpitThemeId.values.map(
-              (CockpitThemeId theme) => RadioListTile<CockpitThemeId>(
-                value: theme,
-                groupValue: _settings.themeId,
-                activeColor: p.accent,
-                title: Text(
-                  theme.label,
-                  style: TextStyle(color: p.textPrimary, fontSize: 13.5),
-                ),
-                onChanged: (CockpitThemeId? value) {
-                  if (value != null) {
-                    setState(() => _settings = _settings.copyWith(themeId: value));
-                  }
-                },
+            RadioGroup<CockpitThemeId>(
+              groupValue: _settings.themeId,
+              onChanged: (CockpitThemeId? value) {
+                if (value != null) {
+                  setState(() => _settings = _settings.copyWith(themeId: value));
+                }
+              },
+              child: Column(
+                children: [
+                  ...CockpitThemeId.values.map(
+                    (CockpitThemeId theme) => RadioListTile<CockpitThemeId>(
+                      value: theme,
+                      activeColor: p.accent,
+                      title: Text(
+                        theme.label,
+                        style: TextStyle(color: p.textPrimary, fontSize: 13.5),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 12.0),

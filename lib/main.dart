@@ -1,5 +1,5 @@
 import 'package:apex_blade_tft/screens/cockpit_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
